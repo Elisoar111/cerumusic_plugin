@@ -2,7 +2,7 @@ exports.manifest = {
   manifestVersion: 3,
   id: "local.ceru-lyric-finder",
   name: "歌词补全助手",
-  version: "0.3.0",
+  version: "0.3.1",
   description: "音源播放成功却没有歌词时自动补全；支持手动搜索与预览逐行歌词、切回原歌词、主动取消请求，以及配置歌词来源、超时和自动补词。",
   author: "Elisoar",
   dataSchemas: {
@@ -149,7 +149,7 @@ exports.package = {
     algorithm: "ed25519",
     keyId: "sha256:184ffa0ebe747d39a2b8e2c2a57a048a60263f0d1aa6218a5fe27f11285fcc9a",
     publicKey: "MCowBQYDK2VwAyEAktJuG652v9vqY4eh8Z23Rb+tnaKcynrX2LnzmMjQU+w=",
-    value: "tC1CsZdG0Vxs1xX3usPiL0nN+8oxhaL2iPTpfKTjYr6oTQCA1/UTrnXpwDM7wRqUojPJr1TrxJ987GN7yOdjDQ=="
+    value: "Lfmn5HGwesL77XozoWIyZIyW4CA4mEQ263Q+AGeabgvKfQCK/vWTO0ZoHPBGKWlReGlDQWDgNzSKOnYkMl/JBQ=="
   }
 };
 // Invisible plugin logic

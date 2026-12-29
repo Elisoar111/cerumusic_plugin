@@ -3,7 +3,7 @@
     "manifestVersion": 3,
     "id": "local.ceru-lyric-finder",
     "name": "歌词补全助手",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "description": "音源播放成功却没有歌词时自动补全；支持手动搜索与预览逐行歌词、切回原歌词、主动取消请求，以及配置歌词来源、超时和自动补词。",
     "author": "Elisoar",
     "dataSchemas": {

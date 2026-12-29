@@ -1,6 +1,6 @@
 # 歌词补全助手
 
-> 作者：Elisoar · 版本：0.3.0 · Ceru Music v3 插件 · 已签名（Ed25519）
+> 作者：Elisoar · 版本：0.3.1 · Ceru Music v3 插件 · 已签名（Ed25519）
 
 当音源可以正常播放、但宿主没有取得歌词时，自动从国内公开歌词服务补全逐行歌词；也可以从播放栏歌词图标打开选择页，手动搜索、试听预览并替换歌词。
 
@@ -9,7 +9,7 @@
 在 Ceru Music 桌面端的「添加插件 → 在线导入」中粘贴下面的单文件下载地址（推荐，国内访问更快）：
 
 ```
-https://cdn.jsdelivr.net/gh/Elisoar111/cerumusic_plugin@v0.3.0/plugin.js
+https://cdn.jsdelivr.net/gh/Elisoar111/cerumusic_plugin@v0.3.1/plugin.js
 ```
 
 GitHub 官方直链（同一份文件）：
@@ -61,7 +61,7 @@ https://raw.githubusercontent.com/Elisoar111/cerumusic_plugin/main/plugin.js
 | 公钥指纹（keyId） | `sha256:184ffa0ebe747d39a2b8e2c2a57a048a60263f0d1aa6218a5fe27f11285fcc9a` |
 | 公钥文件 | [`keys/publisher.public.pem`](keys/publisher.public.pem) |
 | 已签名发布文件 | `plugin.js`（146,435 字节） |
-| SHA-256 | `78713823cdc0d5b56ba2bbfd37d85e2f227baa306890a382b40fcb1ecddd5b5b` |
+| SHA-256 | `f13a45caeaa4685a83a475bdaad832c7672064f1c8378f4c7e6ee3a1db663b42` |
 
 私钥仅保存在发布者本地的 `.keys/publisher.private.pem`，不会提交到仓库，也不随插件分发。任何人都可以下载发布文件与公钥进行离线校验：
 
@@ -116,6 +116,10 @@ dist/plugin.js             未签名构建产物（中间文件）
 dist/plugin-signed.js      已签名发布产物
 plugin.js                  已签名、可直接在线导入的发布文件
 ```
+
+## 版本记录
+
+- **v0.3.1**：版本号自 v0.3.0 递增 0.0.1；重新构建并使用同一 Ed25519 发布密钥签名，功能与 0.3.0 一致（在线导入实测通过后的版本更新）。
 
 ## 说明
 

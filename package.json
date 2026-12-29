@@ -9,7 +9,7 @@
     "release": "npm run build && npm run sign"
   },
   "private": true,
-  "version": "0.3.0",
+  "version": "0.3.1",
   "dependencies": {
     "@shiqianjiang/ceru-plugin-sdk": "^3.0.0"
   },

@@ -1,0 +1,19 @@
+# dependencies
+node_modules/
+
+# local Ceru dev runtime and caches
+.ceru-dev/
+.local/
+ref/
+
+# private / machine-specific files
+%SystemDrive%/
+undefined/
+probe*.mjs
+项目报告书.md
+
+# keys and logs
+.keys/
+*.pem
+*.log
+.DS_Store

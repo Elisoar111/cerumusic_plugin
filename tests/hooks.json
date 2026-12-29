@@ -1,0 +1,409 @@
+[
+  {
+    "name": "granted + timed original passes through to host default",
+    "operation": "lyrics.transform",
+    "granted": true,
+    "input": {
+      "track": {
+        "ref": {
+          "kind": "track",
+          "id": "test-song-1",
+          "providerId": "local"
+        },
+        "title": "测试歌曲",
+        "metadata": {
+          "artists": [
+            "测试歌手"
+          ]
+        }
+      },
+      "lyric": {
+        "format": "crlyric",
+        "version": 1,
+        "track": {
+          "kind": "track",
+          "id": "test-song-1",
+          "providerId": "local"
+        },
+        "offsetMs": 0,
+        "lines": [
+          {
+            "startTimeMs": 1000,
+            "text": "第一行歌词"
+          },
+          {
+            "startTimeMs": 5000,
+            "text": "第二行歌词"
+          }
+        ]
+      }
+    },
+    "defaultResult": {
+      "format": "crlyric",
+      "version": 1,
+      "track": {
+        "kind": "track",
+        "id": "test-song-1",
+        "providerId": "local"
+      },
+      "offsetMs": 0,
+      "lines": [
+        {
+          "startTimeMs": 1000,
+          "text": "第一行歌词"
+        },
+        {
+          "startTimeMs": 5000,
+          "text": "第二行歌词"
+        }
+      ]
+    },
+    "expect": {
+      "prevented": false,
+      "defaultCalled": true,
+      "input": {
+        "track": {
+          "ref": {
+            "kind": "track",
+            "id": "test-song-1",
+            "providerId": "local"
+          },
+          "title": "测试歌曲",
+          "metadata": {
+            "artists": [
+              "测试歌手"
+            ]
+          }
+        },
+        "lyric": {
+          "format": "crlyric",
+          "version": 1,
+          "track": {
+            "kind": "track",
+            "id": "test-song-1",
+            "providerId": "local"
+          },
+          "offsetMs": 0,
+          "lines": [
+            {
+              "startTimeMs": 1000,
+              "text": "第一行歌词"
+            },
+            {
+              "startTimeMs": 5000,
+              "text": "第二行歌词"
+            }
+          ]
+        }
+      },
+      "result": {
+        "format": "crlyric",
+        "version": 1,
+        "track": {
+          "kind": "track",
+          "id": "test-song-1",
+          "providerId": "local"
+        },
+        "offsetMs": 0,
+        "lines": [
+          {
+            "startTimeMs": 1000,
+            "text": "第一行歌词"
+          },
+          {
+            "startTimeMs": 5000,
+            "text": "第二行歌词"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "granted + plain-only original is suppressed with empty timed doc (去除纯文本)",
+    "operation": "lyrics.transform",
+    "granted": true,
+    "input": {
+      "track": {
+        "ref": {
+          "kind": "track",
+          "id": "test-song-1",
+          "providerId": "local"
+        },
+        "title": "测试歌曲",
+        "metadata": {
+          "artists": [
+            "测试歌手"
+          ]
+        }
+      },
+      "lyric": {
+        "format": "crlyric",
+        "version": 1,
+        "track": {
+          "kind": "track",
+          "id": "test-song-1",
+          "providerId": "local"
+        },
+        "offsetMs": 0,
+        "lines": [],
+        "plainText": "纯文本第一句歌词\n纯文本第二句歌词"
+      }
+    },
+    "defaultResult": {
+      "format": "crlyric",
+      "version": 1,
+      "track": {
+        "kind": "track",
+        "id": "test-song-1",
+        "providerId": "local"
+      },
+      "offsetMs": 0,
+      "lines": [],
+      "plainText": "纯文本第一句歌词\\n纯文本第二句歌词"
+    },
+    "expect": {
+      "prevented": false,
+      "defaultCalled": false,
+      "input": {
+        "track": {
+          "ref": {
+            "kind": "track",
+            "id": "test-song-1",
+            "providerId": "local"
+          },
+          "title": "测试歌曲",
+          "metadata": {
+            "artists": [
+              "测试歌手"
+            ]
+          }
+        },
+        "lyric": {
+          "format": "crlyric",
+          "version": 1,
+          "track": {
+            "kind": "track",
+            "id": "test-song-1",
+            "providerId": "local"
+          },
+          "offsetMs": 0,
+          "lines": [],
+          "plainText": "纯文本第一句歌词\\n纯文本第二句歌词"
+        }
+      },
+      "result": {
+        "format": "crlyric",
+        "version": 1,
+        "track": {
+          "kind": "track",
+          "id": "test-song-1",
+          "providerId": "local"
+        },
+        "offsetMs": 0,
+        "lines": []
+      }
+    }
+  },
+  {
+    "name": "granted + empty original returns empty doc without throwing (auto prefetch triggered safely)",
+    "operation": "lyrics.transform",
+    "granted": true,
+    "input": {
+      "track": {
+        "ref": {
+          "kind": "track",
+          "id": "test-song-1",
+          "providerId": "local"
+        },
+        "title": "测试歌曲",
+        "metadata": {
+          "artists": [
+            "测试歌手"
+          ]
+        }
+      },
+      "lyric": {
+        "format": "crlyric",
+        "version": 1,
+        "track": {
+          "kind": "track",
+          "id": "test-song-1",
+          "providerId": "local"
+        },
+        "offsetMs": 0,
+        "lines": []
+      }
+    },
+    "defaultResult": {
+      "format": "crlyric",
+      "version": 1,
+      "track": {
+        "kind": "track",
+        "id": "test-song-1",
+        "providerId": "local"
+      },
+      "offsetMs": 0,
+      "lines": []
+    },
+    "expect": {
+      "prevented": false,
+      "defaultCalled": false,
+      "input": {
+        "track": {
+          "ref": {
+            "kind": "track",
+            "id": "test-song-1",
+            "providerId": "local"
+          },
+          "title": "测试歌曲",
+          "metadata": {
+            "artists": [
+              "测试歌手"
+            ]
+          }
+        },
+        "lyric": {
+          "format": "crlyric",
+          "version": 1,
+          "track": {
+            "kind": "track",
+            "id": "test-song-1",
+            "providerId": "local"
+          },
+          "offsetMs": 0,
+          "lines": []
+        }
+      },
+      "result": {
+        "format": "crlyric",
+        "version": 1,
+        "track": {
+          "kind": "track",
+          "id": "test-song-1",
+          "providerId": "local"
+        },
+        "offsetMs": 0,
+        "lines": []
+      }
+    }
+  },
+  {
+    "name": "not granted -> hook disabled by engine, host default lyric preserved",
+    "operation": "lyrics.transform",
+    "granted": false,
+    "input": {
+      "track": {
+        "ref": {
+          "kind": "track",
+          "id": "test-song-1",
+          "providerId": "local"
+        },
+        "title": "测试歌曲",
+        "metadata": {
+          "artists": [
+            "测试歌手"
+          ]
+        }
+      },
+      "lyric": {
+        "format": "crlyric",
+        "version": 1,
+        "track": {
+          "kind": "track",
+          "id": "test-song-1",
+          "providerId": "local"
+        },
+        "offsetMs": 0,
+        "lines": [
+          {
+            "startTimeMs": 1500,
+            "text": "第一行歌词"
+          },
+          {
+            "startTimeMs": 5500,
+            "text": "第二行歌词"
+          }
+        ]
+      }
+    },
+    "defaultResult": {
+      "format": "crlyric",
+      "version": 1,
+      "track": {
+        "kind": "track",
+        "id": "test-song-1",
+        "providerId": "local"
+      },
+      "offsetMs": 0,
+      "lines": [
+        {
+          "startTimeMs": 1500,
+          "text": "第一行歌词"
+        },
+        {
+          "startTimeMs": 5500,
+          "text": "第二行歌词"
+        }
+      ]
+    },
+    "expect": {
+      "prevented": false,
+      "defaultCalled": true,
+      "input": {
+        "track": {
+          "ref": {
+            "kind": "track",
+            "id": "test-song-1",
+            "providerId": "local"
+          },
+          "title": "测试歌曲",
+          "metadata": {
+            "artists": [
+              "测试歌手"
+            ]
+          }
+        },
+        "lyric": {
+          "format": "crlyric",
+          "version": 1,
+          "track": {
+            "kind": "track",
+            "id": "test-song-1",
+            "providerId": "local"
+          },
+          "offsetMs": 0,
+          "lines": [
+            {
+              "startTimeMs": 1500,
+              "text": "第一行歌词"
+            },
+            {
+              "startTimeMs": 5500,
+              "text": "第二行歌词"
+            }
+          ]
+        }
+      },
+      "result": {
+        "format": "crlyric",
+        "version": 1,
+        "track": {
+          "kind": "track",
+          "id": "test-song-1",
+          "providerId": "local"
+        },
+        "offsetMs": 0,
+        "lines": [
+          {
+            "startTimeMs": 1500,
+            "text": "第一行歌词"
+          },
+          {
+            "startTimeMs": 5500,
+            "text": "第二行歌词"
+          }
+        ]
+      }
+    }
+  }
+]

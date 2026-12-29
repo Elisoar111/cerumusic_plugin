@@ -1,0 +1,29 @@
+{
+  "scripts": {
+    "validate": "ceru-plugin validate dist/plugin.js",
+    "test": "npm run build && node --test tests/core.test.mjs && ceru-plugin test-hooks",
+    "typecheck": "ceru-plugin typecheck",
+    "check:compat": "ceru-plugin check-compat",
+    "build": "ceru-plugin build && node scripts/sync-release.mjs"
+  },
+  "private": true,
+  "version": "0.3.0",
+  "dependencies": {
+    "@shiqianjiang/ceru-plugin-sdk": "^3.0.0"
+  },
+  "devDependencies": {
+    "vue": "^3.5.21",
+    "@shiqianjiang/ceru-plugin-cli": "^3.0.0",
+    "typescript": "~5.9.3",
+    "tdesign-vue-next": "1.15.4"
+  },
+  "name": "ceru-lyric-finder",
+  "type": "module",
+  "author": "Elisoar",
+  "description": "音源播放成功却没有歌词时自动补全；支持手动搜索与预览逐行歌词、切回原歌词、主动取消请求，以及配置歌词来源、超时和自动补词。",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Elisoar111/cerumusic_plugin.git"
+  },
+  "homepage": "https://github.com/Elisoar111/cerumusic_plugin#readme"
+}

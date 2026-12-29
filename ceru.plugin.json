@@ -1,0 +1,154 @@
+{
+  "manifest": {
+    "manifestVersion": 3,
+    "id": "local.ceru-lyric-finder",
+    "name": "歌词补全助手",
+    "version": "0.3.0",
+    "description": "音源播放成功却没有歌词时自动补全；支持手动搜索与预览逐行歌词、切回原歌词、主动取消请求，以及配置歌词来源、超时和自动补词。",
+    "author": "Elisoar",
+    "dataSchemas": {
+      "config": 1,
+      "state": 1
+    },
+    "engines": {
+      "hostApi": "^3.0.0",
+      "logicRuntime": "ceru-js@1"
+    },
+    "entry": {
+      "logic": {
+        "module": "logic.main"
+      },
+      "views": [
+        {
+          "id": "menu",
+          "kind": "component",
+          "module": "view.menu"
+        },
+        {
+          "id": "picker",
+          "kind": "component",
+          "module": "view.picker",
+          "title": "歌词选择",
+          "presentation": {
+            "kind": "drawer",
+            "placement": "right",
+            "size": 660
+          }
+        },
+        {
+          "id": "settings",
+          "kind": "component",
+          "module": "view.settings",
+          "title": "歌词补全设置",
+          "presentation": {
+            "kind": "drawer",
+            "placement": "right",
+            "size": 520
+          }
+        }
+      ]
+    },
+    "provides": {
+      "actions": [
+        {
+          "id": "lyric.open",
+          "title": "打开歌词选择"
+        },
+        {
+          "id": "lyric.sync",
+          "title": "同步选词状态"
+        },
+        {
+          "id": "lyric.search",
+          "title": "搜索候选歌词"
+        },
+        {
+          "id": "lyric.more",
+          "title": "换一批候选歌词"
+        },
+        {
+          "id": "lyric.preview",
+          "title": "预览歌词"
+        },
+        {
+          "id": "lyric.apply",
+          "title": "使用此歌词"
+        },
+        {
+          "id": "lyric.original",
+          "title": "切回原歌词"
+        },
+        {
+          "id": "lyric.auto",
+          "title": "自动补词开关"
+        },
+        {
+          "id": "lyric.cancel",
+          "title": "取消进行中的歌词请求"
+        },
+        {
+          "id": "lyric.settings.open",
+          "title": "打开歌词补全设置"
+        },
+        {
+          "id": "lyric.settings.get",
+          "title": "读取歌词补全设置"
+        },
+        {
+          "id": "lyric.settings.save",
+          "title": "保存歌词补全设置"
+        },
+        {
+          "id": "lyric.settings.reset",
+          "title": "恢复默认歌词补全设置"
+        },
+        {
+          "id": "lyric.settings.back",
+          "title": "返回歌词选择"
+        }
+      ]
+    },
+    "uses": {
+      "permissions": [
+        {
+          "key": "lyrics",
+          "name": "lyrics.intercept",
+          "reason": "读取当前歌曲歌词，在缺少歌词时补全，并按你的选择替换歌词"
+        },
+        {
+          "key": "net",
+          "name": "network.request",
+          "reason": "从网易云音乐、酷狗、QQ 音乐、咪咕等国内公开歌词服务检索逐行歌词"
+        }
+      ]
+    },
+    "ui": {
+      "slots": [
+        {
+          "id": "lyric-menu",
+          "slot": "player.actions",
+          "mode": "append",
+          "view": "menu",
+          "order": 20
+        }
+      ],
+      "pages": [
+        {
+          "id": "settings",
+          "title": "歌词补全设置",
+          "mount": "settings",
+          "view": "settings"
+        }
+      ]
+    }
+  },
+  "framework": "vue",
+  "entries": {
+    "logic.main": "src/index.ts",
+    "view.menu": "src/MenuEntry.vue",
+    "view.picker": "src/Picker.vue",
+    "view.settings": "src/SettingsPage.vue"
+  },
+  "resources": {},
+  "output": "dist/plugin.js"
+}

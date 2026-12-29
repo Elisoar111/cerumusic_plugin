@@ -15,5 +15,6 @@ probe*.mjs
 # keys and logs
 .keys/
 *.pem
+!keys/publisher.public.pem
 *.log
 .DS_Store

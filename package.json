@@ -1,10 +1,12 @@
 {
   "scripts": {
-    "validate": "ceru-plugin validate dist/plugin.js",
+    "validate": "ceru-plugin validate plugin.js",
     "test": "npm run build && node --test tests/core.test.mjs && ceru-plugin test-hooks",
     "typecheck": "ceru-plugin typecheck",
     "check:compat": "ceru-plugin check-compat",
-    "build": "ceru-plugin build && node scripts/sync-release.mjs"
+    "build": "ceru-plugin build",
+    "sign": "ceru-plugin sign dist/plugin.js --key .keys/publisher.private.pem --out dist/plugin-signed.js --force && node scripts/sync-release.mjs",
+    "release": "npm run build && npm run sign"
   },
   "private": true,
   "version": "0.3.0",
